@@ -1,0 +1,21 @@
+# macOS hidden files and folders
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100/
+.Trashes/
+.fseventsd/
+.DocumentRevisions-V100/
+
+# All PDF files
+*.pdf
+
+# Yamaha source files and their Markdown/CSV conversions (copyrighted, local only)
+reference/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
