@@ -5,7 +5,7 @@ Outputs are written next to the sources (reference/ is git-ignored):
   *.pdf  -> <name>.md   (one "<!-- page N -->" marker per PDF page)
   *.xlsx -> <name>.md   (one section per sheet, Markdown tables)
           + <name>/<sheet>.csv (one CSV per sheet, for scripting)
-  BONUS PLAYLIST.tsv -> BONUS PLAYLIST.csv (comma separated, LF line endings)
+  Genos2 Playlist <Genre>.tsv -> .csv (comma separated, LF line endings)
 
 Needs: pip install pymupdf4llm openpyxl
 Usage: python3 scripts/convert_docs.py [--only pdf|xlsx|playlist]
@@ -90,5 +90,5 @@ if __name__ == "__main__":
         for p in sorted(DOCS.glob("*.xlsx")):
             convert_xlsx(p)
     if only in (None, "playlist"):
-        for p in sorted(DOCS.glob("*PLAYLIST*.tsv")):
+        for p in sorted(DOCS.glob("*Playlist*.tsv")):
             convert_playlist(p)

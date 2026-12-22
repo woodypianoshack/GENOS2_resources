@@ -55,17 +55,18 @@ quickest source (it is what the page shows).
 
 ## The playlist
 
-- `reference/yamaha-docs/BONUS PLAYLIST.tsv`: the playlist file the Genos2 reads (UTF-8, tab separated,
-  CRLF). Columns: `TITLE`, `FILEPATH` (`I:/PlaylistForGenos2/<Genre>/<Title>.T<nnn>.rgt`, the Registration
+- `reference/yamaha-docs/Genos2 Playlist <Genre>.tsv` (15 files): Yamaha's Playlist files (UTF-8, tab
+  separated, CRLF), from `PlaylistForGenos2.zip`. Columns: `TITLE` (`<Song>/<Style>`, some style names
+  truncated), `FILEPATH` (`I:/PlaylistForGenos2/<Genre>/<Title>.T<nnn>.rgt`, the Registration Memory Bank
   file for the song), `REGIST`, `OPENVIEWER`. 1,599 songs.
-- `BONUS PLAYLIST.csv` (same folder): the same as CSV with a `GENRE` column taken from the path.
-- The TSV does not name the style. The style per song comes from Yamaha's Playlist/Registration files and
-  is stored in `data/genos2.json` under `pl`.
+- `Genos2 Playlist <Genre>.csv`: the same as CSV with a `GENRE` column taken from the path.
+- The song and style per row are also in `data/genos2.json` under `pl`.
 
 ## `data/genos2.json` row shapes
 
 - `voices`: `[category, sub_category, name, MSB, LSB, PC]` (2,066)
-- `styles`: `[category, name]` (800)
+- `styles`: `[category, name, number]` (800). `number` is how a Registration Memory Bank file (`.rgt`)
+  stores a preset style: first two bytes of its `GPm` 0x07 chunk, big-endian. Read from Yamaha's Bank files.
 - `kits`: `[kit_name, "MSB-LSB-PC", [[note_no, note, keyboard_note, sound, alt_group, note_off, revo, same_as_StandardKit(0/1)], ...]]` (75)
 - `pads`: `[category, name]` (507)
 - `pl`: `[genre, song, style, flag]` (1,599). `flag` = 1 means the style couldn't be matched to a Genos2
